@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block titulo %}Área privada{% endblock %}
+
+{% block contenido %}
+  <h1>Área privada</h1>
+  <p>Bienvenido, {{ usuario.nombre }}.</p>
+  <p>Solo puedes ver esta página después de iniciar sesión.</p>
+{% endblock %}

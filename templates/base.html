@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Mi aplicación{% endblock %}</title>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('privado') }}">Área privada</a>
+
+      <form method="post" action="{{ url_for('cerrar_sesion') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Cerrar sesión</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('registro') }}">Crear cuenta</a>
+      <a href="{{ url_for('iniciar_sesion') }}">Iniciar sesión</a>
+    {% endif %}
+  </nav>
+
+  {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+    <p>{{ mensaje }}</p>
+  {% endfor %}
+
+  <main>
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>
