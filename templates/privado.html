@@ -1,9 +1,29 @@
 {% extends "base.html" %}
 
-{% block titulo %}Área privada{% endblock %}
+{% block titulo %}Área privada | AxRod® -- MrJazz ® {% endblock %}
 
 {% block contenido %}
-  <h1>Área privada</h1>
-  <p>Bienvenido, {{ usuario.nombre }}.</p>
-  <p>Solo puedes ver esta página después de iniciar sesión.</p>
+
+<div class="contenedor">
+
+    <section class="panel-privado">
+
+        <span class="auth-indicador"></span>
+
+        <h1>Área privada</h1>
+
+        <p>
+            Bienvenido,
+            <span class="nombre-usuario">{{ usuario.nombre }}</span>.
+        </p>
+
+        <p>
+            Has iniciado sesión correctamente.
+            Esta sección está protegida y solo es accesible para usuarios autenticados.
+        </p>
+
+    </section>
+
+</div>
+
 {% endblock %}

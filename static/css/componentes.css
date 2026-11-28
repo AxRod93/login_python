@@ -1,0 +1,106 @@
+/* Botones */
+.boton {
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 13px 18px;
+
+    border: none;
+    border-radius: var(--radio-md);
+
+    font-weight: 700;
+    font-size: var(--texto-sm);
+
+    transition: var(--transicion);
+}
+
+.boton-primario {
+    background-color: var(--color-primario);
+    color: #080808;
+}
+
+.boton-primario:hover {
+    background-color: var(--color-primario-hover);
+    box-shadow: var(--brillo-verde);
+    transform: translateY(-2px);
+}
+
+/* Formularios */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-md);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: var(--texto-sm);
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px 15px;
+
+    color: var(--color-blanco);
+    background-color: #0B0B0B;
+
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+
+    outline: none;
+    transition: var(--transicion);
+}
+
+.campo input:focus {
+    border-color: var(--color-primario);
+    box-shadow: var(--brillo-verde);
+}
+
+.campo input::placeholder {
+    color: #666666;
+}
+
+/* Mensajes */
+.alerta {
+    padding: 13px 16px;
+    margin-bottom: var(--espacio-md);
+
+    border-radius: var(--radio-md);
+    font-size: var(--texto-sm);
+}
+
+.alerta-error {
+    color: #FF7777;
+    background-color: rgba(255, 85, 85, 0.10);
+    border: 1px solid rgba(255, 85, 85, 0.25);
+}
+
+.alerta-success {
+    color: var(--color-primario);
+    background-color: rgba(182, 255, 0, 0.08);
+    border: 1px solid rgba(182, 255, 0, 0.2);
+}
+
+/* Enlaces y textos */
+.enlace {
+    color: var(--color-primario);
+    font-weight: 600;
+}
+
+.enlace:hover {
+    color: var(--color-primario-hover);
+}
+
+.texto-secundario {
+    color: var(--color-texto-secundario);
+    font-size: var(--texto-sm);
+}

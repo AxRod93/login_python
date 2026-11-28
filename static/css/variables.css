@@ -1,0 +1,40 @@
+:root {
+    --color-fondo: #080808;
+    --color-superficie: #121212;
+    --color-superficie-hover: #1A1A1A;
+
+    --color-primario: #B6FF00;
+    --color-primario-hover: #9DE000;
+
+    --color-blanco: #FFFFFF;
+    --color-texto: #E5E5E5;
+    --color-texto-secundario: #888888;
+
+    --color-borde: #292929;
+    --color-error: #FF5555;
+    --color-exito: #B6FF00;
+
+    --fuente-principal: 'Inter', sans-serif;
+
+    --texto-xs: 0.75rem;
+    --texto-sm: 0.875rem;
+    --texto-md: 1rem;
+    --texto-lg: 1.25rem;
+    --texto-xl: 1.75rem;
+    --texto-2xl: 2.25rem;
+
+    --radio-sm: 6px;
+    --radio-md: 10px;
+    --radio-lg: 16px;
+
+    --espacio-xs: 0.5rem;
+    --espacio-sm: 1rem;
+    --espacio-md: 1.5rem;
+    --espacio-lg: 2rem;
+    --espacio-xl: 3rem;
+
+    --sombra-tarjeta: 0 15px 45px rgba(0, 0, 0, 0.35);
+    --brillo-verde: 0 0 20px rgba(182, 255, 0, 0.12);
+
+    --transicion: all 0.25s ease;
+}

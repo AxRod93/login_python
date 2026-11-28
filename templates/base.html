@@ -1,33 +1,60 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titulo %}Mi aplicación{% endblock %}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+
+    <title>{% block titulo %}Sistema de Login{% endblock %}</title>
 </head>
 <body>
-  <nav>
-    <a href="{{ url_for('inicio') }}">Inicio</a>
 
-    {% if current_user.is_authenticated %}
-      <a href="{{ url_for('privado') }}">Área privada</a>
+    <nav class="navbar">
 
-      <form method="post" action="{{ url_for('cerrar_sesion') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit">Cerrar sesión</button>
-      </form>
-    {% else %}
-      <a href="{{ url_for('registro') }}">Crear cuenta</a>
-      <a href="{{ url_for('iniciar_sesion') }}">Iniciar sesión</a>
-    {% endif %}
-  </nav>
+        <a href="{{ url_for('inicio') }}" class="navbar-logo">
+            AxRod® -- MrJazz ®<span>.</span>
+        </a>
 
-  {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
-    <p>{{ mensaje }}</p>
-  {% endfor %}
+        <div class="navbar-enlaces">
 
-  <main>
-    {% block contenido %}{% endblock %}
-  </main>
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('privado') }}">Área privada</a>
+
+                <form method="post" action="{{ url_for('cerrar_sesion') }}" class="navbar-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="navbar-boton">Cerrar sesión</button>
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('registro') }}">Crear cuenta</a>
+                <a href="{{ url_for('iniciar_sesion') }}">Iniciar sesión</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+        <div class="contenedor">
+            <div class="alerta alerta-{{ categoria }}">
+                {{ mensaje }}
+            </div>
+        </div>
+    {% endfor %}
+
+    <main>
+        {% block contenido %}{% endblock %}
+    </main>
+
 </body>
 </html>

@@ -1,25 +1,76 @@
 {% extends "base.html" %}
 
-{% block titulo %}Crear cuenta{% endblock %}
+{% block titulo %}Crear cuenta | AUTH{% endblock %}
 
 {% block contenido %}
-  <h1>Crear cuenta</h1>
 
-  <form method="post">
-    {{ form.hidden_tag() }}
+<div class="contenedor-pagina">
 
-    <p>{{ form.nombre.label }}<br>{{ form.nombre() }}</p>
-    {% for error in form.nombre.errors %}<p>{{ error }}</p>{% endfor %}
+    <section class="tarjeta-auth">
 
-    <p>{{ form.email.label }}<br>{{ form.email() }}</p>
-    {% for error in form.email.errors %}<p>{{ error }}</p>{% endfor %}
+        <div class="encabezado-auth">
 
-    <p>{{ form.password.label }}<br>{{ form.password() }}</p>
-    {% for error in form.password.errors %}<p>{{ error }}</p>{% endfor %}
+            <span class="auth-indicador"></span>
 
-    <p>{{ form.confirmar_password.label }}<br>{{ form.confirmar_password() }}</p>
-    {% for error in form.confirmar_password.errors %}<p>{{ error }}</p>{% endfor %}
+            <h1>Crear cuenta</h1>
 
-    {{ form.submit() }}
-  </form>
+            <p>Completa tus datos para comenzar.</p>
+
+        </div>
+
+        <form method="post" class="formulario">
+
+            {{ form.hidden_tag() }}
+
+            <div class="campo">
+                {{ form.nombre.label }}
+                {{ form.nombre(placeholder="Tu nombre completo") }}
+
+                {% for error in form.nombre.errors %}
+                    <span class="texto-secundario">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="campo">
+                {{ form.email.label }}
+                {{ form.email(placeholder="correo@ejemplo.com") }}
+
+                {% for error in form.email.errors %}
+                    <span class="texto-secundario">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="campo">
+                {{ form.password.label }}
+                {{ form.password(placeholder="Mínimo 12 caracteres") }}
+
+                {% for error in form.password.errors %}
+                    <span class="texto-secundario">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            <div class="campo">
+                {{ form.confirmar_password.label }}
+                {{ form.confirmar_password(placeholder="Repite tu contraseña") }}
+
+                {% for error in form.confirmar_password.errors %}
+                    <span class="texto-secundario">{{ error }}</span>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="boton boton-primario") }}
+
+        </form>
+
+        <div class="pie-auth">
+            <p class="texto-secundario">
+                ¿Ya tienes una cuenta?
+                <a href="{{ url_for('iniciar_sesion') }}" class="enlace">Inicia sesión</a>
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
 {% endblock %}

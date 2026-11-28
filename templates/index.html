@@ -1,14 +1,48 @@
 {% extends "base.html" %}
 
-{% block titulo %}Inicio{% endblock %}
+{% block titulo %}Inicio | AxRod® -- MrJazz ® {% endblock %}
 
 {% block contenido %}
-  <h1>Bienvenido</h1>
 
-  {% if current_user.is_authenticated %}
-    <p>Hola, {{ current_user.nombre }}.</p>
-    <a href="{{ url_for('privado') }}">Ir al área privada</a>
-  {% else %}
-    <p>Crea una cuenta o inicia sesión para acceder.</p>
-  {% endif %}
+<div class="contenedor-pagina">
+
+    <section class="inicio-contenido">
+
+        <span class="auth-indicador"></span>
+
+        <h1>Sistemas de Login<br><span>Taller 5</span></h1>
+
+        <p>
+            Una plataforma diseñada para gestionar tu acceso
+            de forma sencilla y segura.
+        </p>
+
+        {% if current_user.is_authenticated %}
+
+            <p>Bienvenido, {{ current_user.nombre }}.</p>
+
+            <div class="inicio-acciones">
+                <a href="{{ url_for('privado') }}" class="boton boton-primario">
+                    Ir al área privada
+                </a>
+            </div>
+
+        {% else %}
+
+            <div class="inicio-acciones">
+                <a href="{{ url_for('registro') }}" class="boton boton-primario">
+                    Crear cuenta
+                </a>
+
+                <a href="{{ url_for('iniciar_sesion') }}" class="boton boton-secundario">
+                    Iniciar sesión
+                </a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
 {% endblock %}
